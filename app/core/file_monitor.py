@@ -66,6 +66,9 @@ class DirectoryMonitor:
         self._processed: set[Path] = set()
         self._lock = threading.Lock()
 
+    def set_category_map(self, category_map: dict[str, list[str]] | None) -> None:
+        self._category_map = category_map
+
     # -- lifecycle ---------------------------------------------------------
     @property
     def is_running(self) -> bool:
